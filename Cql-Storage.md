@@ -1,4 +1,4 @@
-Cql Storage is a simple Restful Interface for storing CQL scripts by name. It's a very simple restful interface, and it's available on port ```8080``` at URL endpoint ```CQLStorage/CQL```
+Cql Storage is a simple Restful Interface for storing CQL scripts by name. It's a very simple restful interface. CQLStorage's endpoint is available on port ```8080``` at URL endpoint ```CQLStorage/CQL```
 
 ## Supporting new record types.
 
