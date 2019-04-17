@@ -2,7 +2,7 @@ Cql-Execution-Service is the an engine that executes clinical quality language(C
 
 CQL has no notion of FHIR directly, but the cql-engine has a FHIR plugin that we enable within the script like so: ```using FHIR version '3.0.0'```
 
-##Terminology Services
+## Terminology Services
 Throughout CQL code, you will often need to reference codesystems and valuesets, such as ```codesystem "ICD9PROC": 'http://hl7.org/fhir/sid/icd-9-proc'``` and ```valueset "Chlamydia": '2.16.840.1.113883.3.464.1003.112.12.1003'```, while also defining specific codeable concepts, such as:
 ```
 define "Transfusion Procedures": Concept {
@@ -21,5 +21,5 @@ Cql-Execution-Service's service is initiated by a private REST POST call to ```/
 ```terminologyPass```: The basic authentication password for that terminology provider, if applicable.
 ```patientId```: The resource ID for the patient. This must be the internal resource ID of the patient, not an identifier.
 
-##CQL Warning
+## CQL Warning
 For all CQL scripts you write with the FHIR plugin, you must use the ```context Patient``` definition to query resources that contain a search paramater ```SP_PATIENT```
