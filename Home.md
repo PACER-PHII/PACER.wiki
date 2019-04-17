@@ -7,5 +7,5 @@ PACER is made up of 7 components: cql-execution-service, cqlStorage, db, fhir-fi
 * db: A postgres database that both cqlStorage and jobManagementSystem use as their internal storage machines. No public network access is available from this component.
 * fhir-filter: A Restful API filtering tool that allows the PACER administration to redact and remove information from reporting, before any output is generated. This ensures that any potential sensitive data cannot leave the EHR. This service can be publically accessed on port ```8081``` and URL ```/fhirfilter/```
 * jobManagementSystem: A Restful API service that ingests lists of patients, a form type, and a scheduled cron timer in order to marshall various persistent patient jobs. This is the main entry point for Health Department to request information on patient sets. This service can be publically accessed on port ```8082``` and URL ```/JobManagementSystem/List/```
-*resultsManager: A Restful API that acts as the main controller for the PACER flow. jobManagementSystem makes requests to the resultsManager system to generate the output reports. This service cannot be accessed publically
-*sweagger-docs: This is a UI service that hosts the swagger documention for the previous services.
+* resultsManager: A Restful API that acts as the main controller for the PACER flow. jobManagementSystem makes requests to the resultsManager system to generate the output reports. This service cannot be accessed publically
+* swagger-docs: This is a UI service that hosts the swagger documention for the previous services.
