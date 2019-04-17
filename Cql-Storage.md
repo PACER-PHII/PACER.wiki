@@ -11,8 +11,11 @@ By default, CQLStorage will load all scripts located at ```cqlstorage/src/main/r
 ## How To Execute
 
 To create/update a CQL script, create a POST request with a json token with the headers ```Content-Type:application/json``` and the following keys in the json body:
+
 ```name```: the referable plaintext name for the CQL script. Note that results manager ties the list type to the CQL name, so to support
+
 ```body```: the plaintext CQL script in it's entirity. In order to keep our scripts managable, please lint all text meta-characters from the script before importing.
 
 To retrieve a CQL script, create a GET request with the following url parameter:
+
 ```name```: the referable plaintext name for the CQL script.
