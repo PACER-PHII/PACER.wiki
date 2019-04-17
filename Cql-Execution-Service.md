@@ -4,10 +4,12 @@ CQL has no notion of FHIR directly, but the cql-engine has a FHIR plugin that we
 
 ##Terminology Services
 Throughout CQL code, you will often need to reference codesystems and valuesets, such as ```codesystem "ICD9PROC": 'http://hl7.org/fhir/sid/icd-9-proc'``` and ```valueset "Chlamydia": '2.16.840.1.113883.3.464.1003.112.12.1003'```, while also defining specific codeable concepts, such as:
-```define "Transfusion Procedures": Concept {
+```
+define "Transfusion Procedures": Concept {
 Code '99.04' from "ICD9PROC",
 Code '99.05' from "ICD9PROC"
-}```
+}
+```
 Using a terminology server such as one defined at ```https://cts.nlm.nih.gov/fhir/```, the cql execution service can **automatically** expand the concept set, to include all related concepts-codes for any given concept definition. If you wish to use a different terminology service, please reference the README.md file for how to update the configuration.
 
 ## How to execute
