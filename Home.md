@@ -13,7 +13,7 @@ PACER is made up of 7 components: cql-execution-service, cqlStorage, db, fhir-fi
 > Please note that only ```/JobManagementSystem/List/``` API with port 8082 needs to be opened on the firewall. Other accessible APIs are for operation and management of PACER and should ONLY be accessible within the provider network.
 
 ## Quick Testing
-Using any Restful Client app, POST to ```<host>:8082/JobManagementSystem/List/``` with the following content in the body. Please have context-type: application/json in the header.
+Using any Restful Client app, POST to ```http(s)://<host>:8082/JobManagementSystem/List/``` with the following content in the body. Please have context-type: application/json in the header.
 
 `{
   "name": "<name of this request>",
