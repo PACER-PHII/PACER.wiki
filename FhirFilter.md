@@ -1,4 +1,6 @@
-# FHIRFilter
+# FHIRFilter v0.0.2
+
+The latest snapshot version of FHIRFilter is available at https://github.com/gt-health/fhirfilter
 
 FHIRFilter is a RESTful API service to provide filtering service from data element level to resource level. The API document is available in https://apps.hdap.gatech.edu/fhirfilter 
 
