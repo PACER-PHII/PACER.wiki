@@ -9,3 +9,19 @@ PACER is made up of 7 components: cql-execution-service, cqlStorage, db, fhir-fi
 * jobManagementSystem: A Restful API service that ingests lists of patients, a form type, and a scheduled cron timer in order to marshall various persistent patient jobs. This is the main entry point for Health Department to request information on patient sets. This service can be _publically_ accessed on port ```8082``` and URL ```/JobManagementSystem/List/```
 * resultsManager: A Restful API that acts as the main controller for the PACER flow. jobManagementSystem makes requests to the resultsManager system to generate the output reports. This service cannot be accessed publically
 * swagger-docs: This is a UI service that hosts the swagger documention for the previous services. It lives on port ```8083``` and you can access the documentation at ```/?url=http://<localhost>/<path-to-yaml-file>```
+
+> Please note that only ```/JobManagementSystem/List/``` API with port 8082 needs to be opened on the firewall. Other accessible APIs are for operation and management of PACER and should ONLY be accessible within the provider network.
+
+## Quick Testing
+Using any Restful Client app, POST to ```<host>:8082/JobManagementSystem/List/``` with the following content in the body. Please have context-type: application/json in the header.
+
+`{
+  "name": "<name of this request>",
+  "jobType": "ECR",
+  "listElements": [
+    {
+      "referenceId": "<FHIR Patient Identifier ID>",
+      "name": "<Patient Name>"
+    }
+  ]
+}`
