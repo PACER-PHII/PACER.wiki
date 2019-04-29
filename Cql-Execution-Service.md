@@ -25,6 +25,10 @@ Cql-Execution-Service's service is initiated by a private REST POST call to ```/
 
 ```terminologyPass```: The basic authentication password for that terminology provider, if applicable.
 
+```terminologyUser```: The basic authentication username for the EHR, if applicable.
+
+```terminologyPass```: The basic authentication password for the EHR, if applicable.
+
 ```patientId```: The resource ID for the patient. This must be the internal resource ID of the patient, not an identifier.
 
 ## CQL Warning
