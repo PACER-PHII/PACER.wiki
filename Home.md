@@ -17,7 +17,7 @@ Using any Restful Client app, POST to ```http(s)://<host>:8082/JobManagementSyst
 
 `{
   "name": "<name of this request>",
-  "jobType": "ECR",
+  "listType": "ECR",
   "listElements": [
     {
       "referenceId": "<FHIR Patient Identifier ID>",
