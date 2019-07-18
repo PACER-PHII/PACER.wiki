@@ -1,26 +1,23 @@
 Translate ConceptMapping Service is a service to provide concept mapping. If the local coding system is used in the EHR/FHIR, then the local concept code mapping can be loaded and provided as a mapping service API. This is based on the FHIR STU3. See https://www.hl7.org/fhir/STU3/conceptmap-operations.html#translate for detail on the operation. 
 
 ## Translate Services
-Service provides 
+Service provides one code system to another code system(s) conversion. 
 
 ## How to execute
-Cql-Execution-Service's service is initiated by a private REST POST call to ```/evaluate```. With a JSON token in the body containing the following keys.
+<fhirUrl>/ConceptMap/$translate?system=<source_codesystem>&code=<source_code>&targetsystem=<target_codesystem>
+example:
+https://apps.hdap.gatech.edu/gt-fhir/fhir/ConceptMap/$translate?system=http://www.nlm.nih.gov/research/umls/rxnorm&code=311040&targetsystem=http://hl7.org/fhir/ndfrt
 
-```code```: contains the full plaintext UTF-8 compatible cql script
+Result of the example:
+```
+https://apps.hdap.gatech.edu/gt-fhir/fhir/ConceptMap/$translate?system=http://www.nlm.nih.gov/research/umls/rxnorm&code=311040&targetsystem=http://hl7.org/fhir/ndfrt
+```
 
-```dataServiceUri```: The Base FHIR URL for the data provider. This is the EHR's URL
+## Pass-thru execute
+If FHIR server has translate operation available, environment variable can be set to enable pass-thru and use provider's own translate operation. Use the following environment variable to enable this in the translate ConceptMapping service container.
 
-```terminologyServiceUri```: The Base FHIR URL for the terminology provider.
+AUTH_TYPE                   Basic <user>:<password>
+MAPPING_TERMINOLOGY_URL     <fhirUrl>/ConceptMap/
 
-```terminologyUser```: The basic authentication username for that terminology provider, if applicable.
-
-```terminologyPass```: The basic authentication password for that terminology provider, if applicable.
-
-```terminologyUser```: The basic authentication username for the EHR, if applicable.
-
-```terminologyPass```: The basic authentication password for the EHR, if applicable.
-
-```patientId```: The resource ID for the patient. This must be the internal resource ID of the patient, not an identifier.
-
-## CQL Warning
-For all CQL scripts you write with the FHIR plugin, you must use the ```context Patient``` definition to query resources that contain a search paramater ```SP_PATIENT```
+<user>:<password> is what fhirUrl server is using. If Basic Auth is not used, set AUTH_TYPE = 'none'. 
+If MAPPING_TERMINOLOGY_URL is set to 'none', pass-thru will not be used. If pass-thru fails for either incorrect url or server problem, then local database (OMOP's Concept table) will be used for the translation.
