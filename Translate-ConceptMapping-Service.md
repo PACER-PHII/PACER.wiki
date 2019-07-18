@@ -11,7 +11,32 @@ https://apps.hdap.gatech.edu/gt-fhir/fhir/ConceptMap/$translate?system=http://ww
 
 Result of the example:
 ```
-https://apps.hdap.gatech.edu/gt-fhir/fhir/ConceptMap/$translate?system=http://www.nlm.nih.gov/research/umls/rxnorm&code=311040&targetsystem=http://hl7.org/fhir/ndfrt
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "result",
+      "valueBoolean": true
+    },
+    {
+      "name": "match",
+      "part": [
+        {
+          "name": "equivalence",
+          "valueCode": "equivalent"
+        },
+        {
+          "name": "concept",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/ndfrt",
+            "code": "4014955",
+            "display": "INSULIN,ASPART,HUMAN 100 UNT/ML INJ"
+          }
+        }
+      ]
+    }
+  ]
+}
 ```
 
 ## Pass-thru execute
