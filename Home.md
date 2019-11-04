@@ -1,7 +1,8 @@
 Welcome to the PACER wiki!
 ## Introduction
-PACER is a microservice framework for FHIR enabled Electronic Health Records (EHR). The aim of PACER is to provide a provider-controlled data-access flow, to help better secure access to the EHR.
-PACER is made up of 7 components: cql-execution-service, cqlStorage, db, fhir-filter, jobManagementSystem, resultsManager, swagger-docs. Each of these services provides a single role within the system.
+PACER is a microservice framework for FHIR enabled Electronic Health Records (EHR). PACER is a provider-controlled data-access flow; for the purpose of augmenting Electrion Case Records(ECRs) with medical data from the EHR. PACER assumes the EHR provides a FHIR endpoint (http://www.hl7.org/fhir/stu3/), where PACER can automatically resolve patients, find relevant case information, ensure proper access to the data is maintained, and returns the data to the end client user. To help better secure access to the EHR, PACER contains filtering operations, a CQL engine for generating and managing the FHIR queries, along with some supplemental services needed to handle the complexities of local EHR access.
+PACER is made up of 9 components: cql-execution-service, cqlStorage, db, fhir-filter, jobManagementSystem, resultsManager, swagger-docs. Each of these services provides a single role within the system.
+## Micro-Service Components
 * Cql-execution-service: This is the engine runs runs the clinical-quality-language for a given patient context. This is the service that interacts with the FHIR server the most. No public network access is available to this component.
 * CqlStorage: A RESTful API service that maintains a set of all available CQL scripts that the cql-exectution-service can use. The admins of PACER can create and update new CQL scripts here, in order to facilitate live-maintenance of the data access. This service can be accessed on port ```8080``` and URL ```/CQLStorage/CQL```
 * db: A postgres database that both cqlStorage and jobManagementSystem use as their internal storage machines. No public network access is available from this component.
@@ -10,6 +11,8 @@ PACER is made up of 7 components: cql-execution-service, cqlStorage, db, fhir-fi
 * resultsManager: A Restful API that acts as the main controller for the PACER flow. jobManagementSystem makes requests to the resultsManager system to generate the output reports. This service cannot be accessed publically
 * swagger-docs: This is a UI service that hosts the swagger documention for the previous services. It lives on port ```8083``` and you can access the documentation at ```/?url=http://<localhost>/<path-to-yaml-file>```
 
+## Supplemental Utilities
+* CQLValueSetExpander: A CLI tool for parsing CQL valuesets, expanding them from 
 > Please note that only ```/JobManagementSystem/List/``` API with port 8082 needs to be opened on the firewall. Other accessible APIs are for operation and management of PACER and should ONLY be accessible within the provider network.
 
 ## Quick Testing
