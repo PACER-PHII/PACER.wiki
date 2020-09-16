@@ -19,15 +19,18 @@ PACER is made up of 10 components: cql-execution-service, cqlStorage, db, fhir-f
 ## Quick Testing
 Using any Restful Client app, POST to ```http(s)://<host>:8082/JobManagementSystem/List/``` with the following content in the body. Please have **context-type: application/json** in the header, as well as the applied basic authentication header of **Authorization: Basic <hashkey>**. 
 
-`
+```
 {
 	"name" : "<Job Name>",
 	"jobType": "ECR",
 	"listType": "SINGLE_USE",
 	"listElements":[{
-		"referenceId":"<Patient Identifier>",
+		"referenceId":"<Patient Identifier System>|<Patient Identifier Code>",
 		"recordId": "<Existing ECR Record Id>",
 		"name": "<firstname> <lastname>",
 		"labOrderDate": "<laborderdate>"
 	}]
-}`
+}```
+
+### Using Patient Identifiers for referenceId style.
+PACER follows the fhir convention for [Patient Identifier Token search parameters](https://www.hl7.org/fhir/search.html#token). In order to search the base FHIR system correctly, a correctly formatted patientIdentifier must be provided: ```"referenceId":"http://somebasesystem.somewhereurl|12345"```
